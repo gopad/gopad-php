@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional]
+**id** | **string** | A ULID | [optional]
 **username** | **string** |  | [optional]
 **password** | **string** |  | [optional]
 **email** | **string** |  | [optional]

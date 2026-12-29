@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional]
+**id** | **string** | A ULID | [optional]
 **slug** | **string** |  | [optional]
 **name** | **string** |  | [optional]
 **createdAt** | **\DateTime** |  | [optional] [readonly]
