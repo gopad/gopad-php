@@ -1,6 +1,6 @@
 <?php
 /**
- * RedirectAuthRequest
+ * AuthConfig
  *
  * PHP version 8.1
  *
@@ -33,15 +33,16 @@ use \ArrayAccess;
 use \Gopad\ObjectSerializer;
 
 /**
- * RedirectAuthRequest Class Doc Comment
+ * AuthConfig Class Doc Comment
  *
  * @category Class
+ * @description The issuers a client can sign in at
  * @package  Gopad
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class AuthConfig implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +51,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       *
       * @var string
       */
-    protected static $openAPIModelName = 'RedirectAuth_request';
+    protected static $openAPIModelName = 'AuthConfig';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,7 +59,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'token' => 'string'
+        'issuers' => '\Gopad\Model\AuthIssuer[]'
     ];
 
     /**
@@ -69,7 +70,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'token' => null
+        'issuers' => null
     ];
 
     /**
@@ -78,7 +79,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'token' => false
+        'issuers' => false
     ];
 
     /**
@@ -167,7 +168,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
-        'token' => 'token'
+        'issuers' => 'issuers'
     ];
 
     /**
@@ -176,7 +177,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
-        'token' => 'setToken'
+        'issuers' => 'setIssuers'
     ];
 
     /**
@@ -185,7 +186,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
-        'token' => 'getToken'
+        'issuers' => 'getIssuers'
     ];
 
     /**
@@ -245,7 +246,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('token', $data ?? [], null);
+        $this->setIfExists('issuers', $data ?? [], null);
     }
 
     /**
@@ -275,8 +276,8 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['token'] === null) {
-            $invalidProperties[] = "'token' can't be null";
+        if ($this->container['issuers'] === null) {
+            $invalidProperties[] = "'issuers' can't be null";
         }
         return $invalidProperties;
     }
@@ -294,28 +295,28 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
 
 
     /**
-     * Gets token
+     * Gets issuers
      *
-     * @return string
+     * @return \Gopad\Model\AuthIssuer[]
      */
-    public function getToken()
+    public function getIssuers()
     {
-        return $this->container['token'];
+        return $this->container['issuers'];
     }
 
     /**
-     * Sets token
+     * Sets issuers
      *
-     * @param string $token token
+     * @param \Gopad\Model\AuthIssuer[] $issuers issuers
      *
      * @return self
      */
-    public function setToken($token)
+    public function setIssuers($issuers)
     {
-        if (is_null($token)) {
-            throw new \InvalidArgumentException('non-nullable token cannot be null');
+        if (is_null($issuers)) {
+            throw new \InvalidArgumentException('non-nullable issuers cannot be null');
         }
-        $this->container['token'] = $token;
+        $this->container['issuers'] = $issuers;
 
         return $this;
     }

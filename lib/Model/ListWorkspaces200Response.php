@@ -1,6 +1,6 @@
 <?php
 /**
- * ListProviders200Response
+ * ListWorkspaces200Response
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \Gopad\ObjectSerializer;
 
 /**
- * ListProviders200Response Class Doc Comment
+ * ListWorkspaces200Response Class Doc Comment
  *
  * @category Class
  * @package  Gopad
@@ -41,7 +41,7 @@ use \Gopad\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSerializable
+class ListWorkspaces200Response implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       *
       * @var string
       */
-    protected static $openAPIModelName = 'ListProviders_200_response';
+    protected static $openAPIModelName = 'ListWorkspaces_200_response';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -59,7 +59,9 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPITypes = [
         'total' => 'int',
-        'providers' => '\Gopad\Model\Provider[]'
+        'limit' => 'int',
+        'offset' => 'int',
+        'workspaces' => '\Gopad\Model\Workspace[]'
     ];
 
     /**
@@ -71,7 +73,9 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static $openAPIFormats = [
         'total' => 'int64',
-        'providers' => null
+        'limit' => 'int64',
+        'offset' => 'int64',
+        'workspaces' => null
     ];
 
     /**
@@ -81,7 +85,9 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       */
     protected static array $openAPINullables = [
         'total' => false,
-        'providers' => false
+        'limit' => false,
+        'offset' => false,
+        'workspaces' => false
     ];
 
     /**
@@ -171,7 +177,9 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $attributeMap = [
         'total' => 'total',
-        'providers' => 'providers'
+        'limit' => 'limit',
+        'offset' => 'offset',
+        'workspaces' => 'workspaces'
     ];
 
     /**
@@ -181,7 +189,9 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $setters = [
         'total' => 'setTotal',
-        'providers' => 'setProviders'
+        'limit' => 'setLimit',
+        'offset' => 'setOffset',
+        'workspaces' => 'setWorkspaces'
     ];
 
     /**
@@ -191,7 +201,9 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
      */
     protected static $getters = [
         'total' => 'getTotal',
-        'providers' => 'getProviders'
+        'limit' => 'getLimit',
+        'offset' => 'getOffset',
+        'workspaces' => 'getWorkspaces'
     ];
 
     /**
@@ -252,7 +264,9 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
     public function __construct(?array $data = null)
     {
         $this->setIfExists('total', $data ?? [], null);
-        $this->setIfExists('providers', $data ?? [], null);
+        $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
+        $this->setIfExists('workspaces', $data ?? [], null);
     }
 
     /**
@@ -285,8 +299,14 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
         if ($this->container['total'] === null) {
             $invalidProperties[] = "'total' can't be null";
         }
-        if ($this->container['providers'] === null) {
-            $invalidProperties[] = "'providers' can't be null";
+        if ($this->container['limit'] === null) {
+            $invalidProperties[] = "'limit' can't be null";
+        }
+        if ($this->container['offset'] === null) {
+            $invalidProperties[] = "'offset' can't be null";
+        }
+        if ($this->container['workspaces'] === null) {
+            $invalidProperties[] = "'workspaces' can't be null";
         }
         return $invalidProperties;
     }
@@ -331,28 +351,82 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
     }
 
     /**
-     * Gets providers
+     * Gets limit
      *
-     * @return \Gopad\Model\Provider[]
+     * @return int
      */
-    public function getProviders()
+    public function getLimit()
     {
-        return $this->container['providers'];
+        return $this->container['limit'];
     }
 
     /**
-     * Sets providers
+     * Sets limit
      *
-     * @param \Gopad\Model\Provider[] $providers providers
+     * @param int $limit limit
      *
      * @return self
      */
-    public function setProviders($providers)
+    public function setLimit($limit)
     {
-        if (is_null($providers)) {
-            throw new \InvalidArgumentException('non-nullable providers cannot be null');
+        if (is_null($limit)) {
+            throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        $this->container['providers'] = $providers;
+        $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            throw new \InvalidArgumentException('non-nullable offset cannot be null');
+        }
+        $this->container['offset'] = $offset;
+
+        return $this;
+    }
+
+    /**
+     * Gets workspaces
+     *
+     * @return \Gopad\Model\Workspace[]
+     */
+    public function getWorkspaces()
+    {
+        return $this->container['workspaces'];
+    }
+
+    /**
+     * Sets workspaces
+     *
+     * @param \Gopad\Model\Workspace[] $workspaces workspaces
+     *
+     * @return self
+     */
+    public function setWorkspaces($workspaces)
+    {
+        if (is_null($workspaces)) {
+            throw new \InvalidArgumentException('non-nullable workspaces cannot be null');
+        }
+        $this->container['workspaces'] = $workspaces;
 
         return $this;
     }

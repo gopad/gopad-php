@@ -1,6 +1,6 @@
 <?php
 /**
- * AuthVerify
+ * ListWorkspaceDocuments200Response
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \Gopad\ObjectSerializer;
 
 /**
- * AuthVerify Class Doc Comment
+ * ListWorkspaceDocuments200Response Class Doc Comment
  *
  * @category Class
  * @package  Gopad
@@ -41,7 +41,7 @@ use \Gopad\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
+class ListWorkspaceDocuments200Response implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'AuthVerify';
+    protected static $openAPIModelName = 'ListWorkspaceDocuments_200_response';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +58,10 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'username' => 'string',
-        'createdAt' => '\DateTime'
+        'total' => 'int',
+        'limit' => 'int',
+        'offset' => 'int',
+        'documents' => '\Gopad\Model\Document[]'
     ];
 
     /**
@@ -70,8 +72,10 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'username' => null,
-        'createdAt' => 'date-time'
+        'total' => 'int64',
+        'limit' => 'int64',
+        'offset' => 'int64',
+        'documents' => null
     ];
 
     /**
@@ -80,8 +84,10 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'username' => false,
-        'createdAt' => true
+        'total' => false,
+        'limit' => false,
+        'offset' => false,
+        'documents' => false
     ];
 
     /**
@@ -170,8 +176,10 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'username' => 'username',
-        'createdAt' => 'created_at'
+        'total' => 'total',
+        'limit' => 'limit',
+        'offset' => 'offset',
+        'documents' => 'documents'
     ];
 
     /**
@@ -180,8 +188,10 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'username' => 'setUsername',
-        'createdAt' => 'setCreatedAt'
+        'total' => 'setTotal',
+        'limit' => 'setLimit',
+        'offset' => 'setOffset',
+        'documents' => 'setDocuments'
     ];
 
     /**
@@ -190,8 +200,10 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'username' => 'getUsername',
-        'createdAt' => 'getCreatedAt'
+        'total' => 'getTotal',
+        'limit' => 'getLimit',
+        'offset' => 'getOffset',
+        'documents' => 'getDocuments'
     ];
 
     /**
@@ -251,8 +263,10 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('username', $data ?? [], null);
-        $this->setIfExists('createdAt', $data ?? [], null);
+        $this->setIfExists('total', $data ?? [], null);
+        $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
+        $this->setIfExists('documents', $data ?? [], null);
     }
 
     /**
@@ -282,8 +296,17 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['username'] === null) {
-            $invalidProperties[] = "'username' can't be null";
+        if ($this->container['total'] === null) {
+            $invalidProperties[] = "'total' can't be null";
+        }
+        if ($this->container['limit'] === null) {
+            $invalidProperties[] = "'limit' can't be null";
+        }
+        if ($this->container['offset'] === null) {
+            $invalidProperties[] = "'offset' can't be null";
+        }
+        if ($this->container['documents'] === null) {
+            $invalidProperties[] = "'documents' can't be null";
         }
         return $invalidProperties;
     }
@@ -301,62 +324,109 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets username
+     * Gets total
      *
-     * @return string
+     * @return int
      */
-    public function getUsername()
+    public function getTotal()
     {
-        return $this->container['username'];
+        return $this->container['total'];
     }
 
     /**
-     * Sets username
+     * Sets total
      *
-     * @param string $username username
+     * @param int $total total
      *
      * @return self
      */
-    public function setUsername($username)
+    public function setTotal($total)
     {
-        if (is_null($username)) {
-            throw new \InvalidArgumentException('non-nullable username cannot be null');
+        if (is_null($total)) {
+            throw new \InvalidArgumentException('non-nullable total cannot be null');
         }
-        $this->container['username'] = $username;
+        $this->container['total'] = $total;
 
         return $this;
     }
 
     /**
-     * Gets createdAt
+     * Gets limit
      *
-     * @return \DateTime|null
+     * @return int
      */
-    public function getCreatedAt()
+    public function getLimit()
     {
-        return $this->container['createdAt'];
+        return $this->container['limit'];
     }
 
     /**
-     * Sets createdAt
+     * Sets limit
      *
-     * @param \DateTime|null $createdAt createdAt
+     * @param int $limit limit
      *
      * @return self
      */
-    public function setCreatedAt($createdAt)
+    public function setLimit($limit)
     {
-        if (is_null($createdAt)) {
-            array_push($this->openAPINullablesSetToNull, 'createdAt');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('createdAt', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($limit)) {
+            throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        $this->container['createdAt'] = $createdAt;
+        $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            throw new \InvalidArgumentException('non-nullable offset cannot be null');
+        }
+        $this->container['offset'] = $offset;
+
+        return $this;
+    }
+
+    /**
+     * Gets documents
+     *
+     * @return \Gopad\Model\Document[]
+     */
+    public function getDocuments()
+    {
+        return $this->container['documents'];
+    }
+
+    /**
+     * Sets documents
+     *
+     * @param \Gopad\Model\Document[] $documents documents
+     *
+     * @return self
+     */
+    public function setDocuments($documents)
+    {
+        if (is_null($documents)) {
+            throw new \InvalidArgumentException('non-nullable documents cannot be null');
+        }
+        $this->container['documents'] = $documents;
 
         return $this;
     }

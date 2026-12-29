@@ -1,6 +1,6 @@
 <?php
 /**
- * LoginAuthRequest
+ * CreateProfileTokenRequest
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \Gopad\ObjectSerializer;
 
 /**
- * LoginAuthRequest Class Doc Comment
+ * CreateProfileTokenRequest Class Doc Comment
  *
  * @category Class
  * @package  Gopad
@@ -41,7 +41,7 @@ use \Gopad\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class CreateProfileTokenRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'LoginAuth_request';
+    protected static $openAPIModelName = 'CreateProfileToken_request';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +58,9 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'username' => 'string',
-        'password' => 'string'
+        'name' => 'string',
+        'scope' => 'string',
+        'expiresAt' => '\DateTime'
     ];
 
     /**
@@ -70,8 +71,9 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'username' => null,
-        'password' => 'password'
+        'name' => null,
+        'scope' => null,
+        'expiresAt' => 'date-time'
     ];
 
     /**
@@ -80,8 +82,9 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'username' => false,
-        'password' => false
+        'name' => false,
+        'scope' => false,
+        'expiresAt' => false
     ];
 
     /**
@@ -170,8 +173,9 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'username' => 'username',
-        'password' => 'password'
+        'name' => 'name',
+        'scope' => 'scope',
+        'expiresAt' => 'expires_at'
     ];
 
     /**
@@ -180,8 +184,9 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'username' => 'setUsername',
-        'password' => 'setPassword'
+        'name' => 'setName',
+        'scope' => 'setScope',
+        'expiresAt' => 'setExpiresAt'
     ];
 
     /**
@@ -190,8 +195,9 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'username' => 'getUsername',
-        'password' => 'getPassword'
+        'name' => 'getName',
+        'scope' => 'getScope',
+        'expiresAt' => 'getExpiresAt'
     ];
 
     /**
@@ -235,6 +241,21 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const SCOPE_READ = 'read';
+    public const SCOPE_WRITE = 'write';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getScopeAllowableValues()
+    {
+        return [
+            self::SCOPE_READ,
+            self::SCOPE_WRITE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -251,8 +272,9 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('username', $data ?? [], null);
-        $this->setIfExists('password', $data ?? [], null);
+        $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('scope', $data ?? [], null);
+        $this->setIfExists('expiresAt', $data ?? [], null);
     }
 
     /**
@@ -282,12 +304,18 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['username'] === null) {
-            $invalidProperties[] = "'username' can't be null";
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
         }
-        if ($this->container['password'] === null) {
-            $invalidProperties[] = "'password' can't be null";
+        $allowedValues = $this->getScopeAllowableValues();
+        if (!is_null($this->container['scope']) && !in_array($this->container['scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'scope', must be one of '%s'",
+                $this->container['scope'],
+                implode("', '", $allowedValues)
+            );
         }
+
         return $invalidProperties;
     }
 
@@ -304,55 +332,92 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets username
+     * Gets name
      *
      * @return string
      */
-    public function getUsername()
+    public function getName()
     {
-        return $this->container['username'];
+        return $this->container['name'];
     }
 
     /**
-     * Sets username
+     * Sets name
      *
-     * @param string $username username
+     * @param string $name name
      *
      * @return self
      */
-    public function setUsername($username)
+    public function setName($name)
     {
-        if (is_null($username)) {
-            throw new \InvalidArgumentException('non-nullable username cannot be null');
+        if (is_null($name)) {
+            throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['username'] = $username;
+        $this->container['name'] = $name;
 
         return $this;
     }
 
     /**
-     * Gets password
+     * Gets scope
      *
-     * @return string
+     * @return string|null
      */
-    public function getPassword()
+    public function getScope()
     {
-        return $this->container['password'];
+        return $this->container['scope'];
     }
 
     /**
-     * Sets password
+     * Sets scope
      *
-     * @param string $password password
+     * @param string|null $scope scope
      *
      * @return self
      */
-    public function setPassword($password)
+    public function setScope($scope)
     {
-        if (is_null($password)) {
-            throw new \InvalidArgumentException('non-nullable password cannot be null');
+        if (is_null($scope)) {
+            throw new \InvalidArgumentException('non-nullable scope cannot be null');
         }
-        $this->container['password'] = $password;
+        $allowedValues = $this->getScopeAllowableValues();
+        if (!in_array($scope, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'scope', must be one of '%s'",
+                    $scope,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['scope'] = $scope;
+
+        return $this;
+    }
+
+    /**
+     * Gets expiresAt
+     *
+     * @return \DateTime|null
+     */
+    public function getExpiresAt()
+    {
+        return $this->container['expiresAt'];
+    }
+
+    /**
+     * Sets expiresAt
+     *
+     * @param \DateTime|null $expiresAt expiresAt
+     *
+     * @return self
+     */
+    public function setExpiresAt($expiresAt)
+    {
+        if (is_null($expiresAt)) {
+            throw new \InvalidArgumentException('non-nullable expiresAt cannot be null');
+        }
+        $this->container['expiresAt'] = $expiresAt;
 
         return $this;
     }

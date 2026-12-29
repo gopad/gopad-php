@@ -1,6 +1,6 @@
 <?php
 /**
- * AuthToken
+ * CreateWorkspaceDocumentRequest
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \Gopad\ObjectSerializer;
 
 /**
- * AuthToken Class Doc Comment
+ * CreateWorkspaceDocumentRequest Class Doc Comment
  *
  * @category Class
  * @package  Gopad
@@ -41,7 +41,7 @@ use \Gopad\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
+class CreateWorkspaceDocumentRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'AuthToken';
+    protected static $openAPIModelName = 'CreateWorkspaceDocument_request';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +58,9 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'token' => 'string',
-        'expiresAt' => '\DateTime'
+        'slug' => 'string',
+        'title' => 'string',
+        'content' => 'string'
     ];
 
     /**
@@ -70,8 +71,9 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'token' => null,
-        'expiresAt' => 'date-time'
+        'slug' => null,
+        'title' => null,
+        'content' => null
     ];
 
     /**
@@ -80,8 +82,9 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'token' => false,
-        'expiresAt' => true
+        'slug' => true,
+        'title' => true,
+        'content' => true
     ];
 
     /**
@@ -170,8 +173,9 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'token' => 'token',
-        'expiresAt' => 'expires_at'
+        'slug' => 'slug',
+        'title' => 'title',
+        'content' => 'content'
     ];
 
     /**
@@ -180,8 +184,9 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'token' => 'setToken',
-        'expiresAt' => 'setExpiresAt'
+        'slug' => 'setSlug',
+        'title' => 'setTitle',
+        'content' => 'setContent'
     ];
 
     /**
@@ -190,8 +195,9 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'token' => 'getToken',
-        'expiresAt' => 'getExpiresAt'
+        'slug' => 'getSlug',
+        'title' => 'getTitle',
+        'content' => 'getContent'
     ];
 
     /**
@@ -251,8 +257,9 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('token', $data ?? [], null);
-        $this->setIfExists('expiresAt', $data ?? [], null);
+        $this->setIfExists('slug', $data ?? [], null);
+        $this->setIfExists('title', $data ?? [], null);
+        $this->setIfExists('content', $data ?? [], null);
     }
 
     /**
@@ -282,9 +289,6 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['token'] === null) {
-            $invalidProperties[] = "'token' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -301,62 +305,103 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets token
+     * Gets slug
      *
-     * @return string
+     * @return string|null
      */
-    public function getToken()
+    public function getSlug()
     {
-        return $this->container['token'];
+        return $this->container['slug'];
     }
 
     /**
-     * Sets token
+     * Sets slug
      *
-     * @param string $token token
+     * @param string|null $slug slug
      *
      * @return self
      */
-    public function setToken($token)
+    public function setSlug($slug)
     {
-        if (is_null($token)) {
-            throw new \InvalidArgumentException('non-nullable token cannot be null');
-        }
-        $this->container['token'] = $token;
-
-        return $this;
-    }
-
-    /**
-     * Gets expiresAt
-     *
-     * @return \DateTime|null
-     */
-    public function getExpiresAt()
-    {
-        return $this->container['expiresAt'];
-    }
-
-    /**
-     * Sets expiresAt
-     *
-     * @param \DateTime|null $expiresAt expiresAt
-     *
-     * @return self
-     */
-    public function setExpiresAt($expiresAt)
-    {
-        if (is_null($expiresAt)) {
-            array_push($this->openAPINullablesSetToNull, 'expiresAt');
+        if (is_null($slug)) {
+            array_push($this->openAPINullablesSetToNull, 'slug');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('expiresAt', $nullablesSetToNull);
+            $index = array_search('slug', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiresAt'] = $expiresAt;
+        $this->container['slug'] = $slug;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string|null
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string|null $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        if (is_null($title)) {
+            array_push($this->openAPINullablesSetToNull, 'title');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('title', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets content
+     *
+     * @return string|null
+     */
+    public function getContent()
+    {
+        return $this->container['content'];
+    }
+
+    /**
+     * Sets content
+     *
+     * @param string|null $content content
+     *
+     * @return self
+     */
+    public function setContent($content)
+    {
+        if (is_null($content)) {
+            array_push($this->openAPINullablesSetToNull, 'content');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('content', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['content'] = $content;
 
         return $this;
     }

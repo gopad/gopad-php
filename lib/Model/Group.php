@@ -304,6 +304,14 @@ class Group implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['id']) && (mb_strlen($this->container['id']) > 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be smaller than or equal to 26.";
+        }
+
+        if (!is_null($this->container['id']) && (mb_strlen($this->container['id']) < 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be bigger than or equal to 26.";
+        }
+
         return $invalidProperties;
     }
 
@@ -332,7 +340,7 @@ class Group implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param string|null $id id
+     * @param string|null $id A ULID
      *
      * @return self
      */
@@ -341,6 +349,13 @@ class Group implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($id)) {
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
+        if ((mb_strlen($id) > 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling Group., must be smaller than or equal to 26.');
+        }
+        if ((mb_strlen($id) < 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling Group., must be bigger than or equal to 26.');
+        }
+
         $this->container['id'] = $id;
 
         return $this;
